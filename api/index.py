@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from datetime import datetime
 
 app = FastAPI()
 
@@ -51,9 +52,15 @@ async def projects(request: Request):
 async def achievements(request: Request):
     return templates.TemplateResponse(request, "achievements.html", {"data": load_data(), "active": "achievements"})
 
-@app.get("/gallery", response_class=HTMLResponse)
-async def gallery(request: Request):
-    return templates.TemplateResponse(request, "gallery.html", {"data": load_data(), "active": "gallery"})
+# @app.get("/gallery", response_class=HTMLResponse)
+# async def gallery(request: Request):
+#     return templates.TemplateResponse(request, "gallery.html", {"data": load_data(), "active": "gallery"})
+
+@app.context_processor
+def inject_globals():
+    return {
+        "now": datetime.now()
+    }
 
 {
   "builds": [
