@@ -4,7 +4,11 @@
       "src": "api/index.py",
       "use": "@vercel/python",
       "config": {
-        "includeFiles": "{templates/**,static/**,data.json}"
+        "includeFiles": [
+          "templates/**",
+          "static/**",
+          "data.json"
+        ]
       }
     }
   ],
