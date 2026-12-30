@@ -1,7 +1,8 @@
 import json
+import os
 from pathlib import Path
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -18,21 +19,56 @@ if STATIC_DIR.exists():
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 def load_data():
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    if DATA_FILE.exists():
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {
+        "profile": {"name": "Ousmane", "role": "Engineer", "photo": "", "cv_url": "", "bio": "", "highlights": []},
+        "projects": {"completed": [], "in_progress": []},
+        "achievements": [],
+        "gallery": []
+    }
+
+@app.get("/debug")
+async def debug():
+    return JSONResponse({
+        "base_dir": str(BASE_DIR),
+        "files_in_root": os.listdir(BASE_DIR) if BASE_DIR.exists() else [],
+        "templates_exists": TEMPLATES_DIR.exists(),
+        "templates_files": os.listdir(TEMPLATES_DIR) if TEMPLATES_DIR.exists() else [],
+        "data_exists": DATA_FILE.exists(),
+    })
 
 @app.get("/", response_class=HTMLResponse)
 async def about(request: Request):
-    return templates.TemplateResponse("about.html", {"request": request, "data": load_data(), "active": "about"})
+    return templates.TemplateResponse(request, "about.html", {"data": load_data(), "active": "about"})
 
 @app.get("/projects", response_class=HTMLResponse)
 async def projects(request: Request):
-    return templates.TemplateResponse("projects.html", {"request": request, "data": load_data(), "active": "projects"})
+    return templates.TemplateResponse(request, "projects.html", {"data": load_data(), "active": "projects"})
 
 @app.get("/achievements", response_class=HTMLResponse)
 async def achievements(request: Request):
-    return templates.TemplateResponse("achievements.html", {"request": request, "data": load_data(), "active": "achievements"})
+    return templates.TemplateResponse(request, "achievements.html", {"data": load_data(), "active": "achievements"})
 
 @app.get("/gallery", response_class=HTMLResponse)
 async def gallery(request: Request):
-    return templates.TemplateResponse("gallery.html", {"request": request, "data": load_data(), "active": "gallery"})
+    return templates.TemplateResponse(request, "gallery.html", {"data": load_data(), "active": "gallery"})
+
+{
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": "**"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ]
+}
