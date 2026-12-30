@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Ousmane",
+    "name": "Ousmane Diallo",
     "role": "Software & Machine Learning Engineer",
     "photo": "/static/images/profile.jpg",
     "cv_url": "/static/cv.pdf",
@@ -8,14 +8,20 @@
     "highlights": [
       "Full-Stack Web Development with FastAPI",
       "Machine Learning & Cloud Deployment"
-    ]
+    ],
+    "profile": {
+        "name": "Ousmane Diallo",
+        "github": "https://github.com/Ousmane168/",
+        "linkedin": "https://www.linkedin.com/in/ousmane-diallo-9a2354176/",
+        "email": "ousmanehabi.168@gmail.com"
+    }
   },
   "projects": {
     "completed": [
       {
         "title": "Personal Portfolio Website",
-        "tech": ["FastAPI", "Jinja2", "Tailwind CSS", "Vercel"],
-        "description": "Dynamic portfolio deployed with automated GitHub CI/CD.",
+        "tech": ["FastAPI", "Jinja2", "Tailwind CSS", "Deployed using Vercel"],
+        "description": "Find here my portfolio that i developed using python,deployed in vercel with Github CI/CD automated.",
         "link": "https://github.com"
       }
     ],
