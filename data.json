@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "name": "Ousmane",
+    "role": "Software & Machine Learning Engineer",
+    "photo": "/static/images/profile.jpg",
+    "cv_url": "/static/cv.pdf",
+    "bio": "Welcome to my portfolio! I build web applications and AI systems.",
+    "highlights": [
+      "Full-Stack Web Development with FastAPI",
+      "Machine Learning & Cloud Deployment"
+    ]
+  },
+  "projects": {
+    "completed": [
+      {
+        "title": "Personal Portfolio Website",
+        "tech": ["FastAPI", "Jinja2", "Tailwind CSS", "Vercel"],
+        "description": "Dynamic portfolio deployed with automated GitHub CI/CD.",
+        "link": "https://github.com"
+      }
+    ],
+    "in_progress": [
+      {
+        "title": "AI Assistant Project",
+        "tech": ["Python", "PyTorch"],
+        "description": "Currently in development.",
+        "link": "https://github.com"
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "title": "Portfolio Deployed on Vercel",
+      "year": "2026",
+      "details": "Configured FastAPI serverless deployment with GitHub."
+    }
+  ],
+  "gallery": []
+}

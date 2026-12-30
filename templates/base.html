@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.profile.name }} - Portfolio</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <nav class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="font-bold text-xl text-indigo-600">{{ data.profile.name }}</a>
+            <div class="space-x-6 text-sm font-medium">
+                <a href="/" class="{% if active == 'about' %}text-indigo-600 font-bold{% else %}text-gray-600 hover:text-indigo-600{% endif %}">About Me</a>
+                <a href="/projects" class="{% if active == 'projects' %}text-indigo-600 font-bold{% else %}text-gray-600 hover:text-indigo-600{% endif %}">Projects</a>
+                <a href="/achievements" class="{% if active == 'achievements' %}text-indigo-600 font-bold{% else %}text-gray-600 hover:text-indigo-600{% endif %}">Achievements</a>
+                <a href="/gallery" class="{% if active == 'gallery' %}text-indigo-600 font-bold{% else %}text-gray-600 hover:text-indigo-600{% endif %}">Gallery</a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

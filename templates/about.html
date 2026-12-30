@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-8 rounded-xl shadow-sm flex flex-col md:flex-row items-center gap-8">
+    <img src="{{ data.profile.photo }}" alt="Profile Photo" onerror="this.src='https://placeholder.com'" class="w-40 h-40 rounded-full object-cover border-4 border-indigo-100">
+    <div>
+        <h1 class="text-3xl font-bold">{{ data.profile.name }}</h1>
+        <p class="text-indigo-600 font-medium mb-4">{{ data.profile.role }}</p>
+        <p class="text-gray-600 leading-relaxed mb-6">{{ data.profile.bio }}</p>
+        <a href="{{ data.profile.cv_url }}" target="_blank" class="inline-block bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-indigo-700 transition">Download CV (PDF)</a>
+    </div>
+</div>
+<div class="mt-8 bg-white p-8 rounded-xl shadow-sm">
+    <h2 class="text-xl font-bold mb-4">Key Highlights</h2>
+    <ul class="list-disc list-inside space-y-2 text-gray-700">
+        {% for item in data.profile.highlights %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+</div>
+{% endblock %}
