@@ -1,4 +1,3 @@
-cat << 'EOF' > api/index.py
 import json
 from pathlib import Path
 from fastapi import FastAPI, Request
@@ -9,11 +8,17 @@ from fastapi.templating import Jinja2Templates
 app = FastAPI()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
-templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+STATIC_DIR = BASE_DIR / "static"
+TEMPLATES_DIR = BASE_DIR / "templates"
+DATA_FILE = BASE_DIR / "data.json"
+
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 def load_data():
-    with open(BASE_DIR / "data.json", "r", encoding="utf-8") as f:
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
 @app.get("/", response_class=HTMLResponse)
@@ -31,4 +36,3 @@ async def achievements(request: Request):
 @app.get("/gallery", response_class=HTMLResponse)
 async def gallery(request: Request):
     return templates.TemplateResponse("gallery.html", {"request": request, "data": load_data(), "active": "gallery"})
-EOF
