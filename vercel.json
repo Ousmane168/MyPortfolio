@@ -1,10 +1,17 @@
 {
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "{templates/**,static/**,data.json}"
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": "{templates/**,static/**,data.json}"
+      }
     }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.py" }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
   ]
 }
