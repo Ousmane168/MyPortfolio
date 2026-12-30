@@ -1,140 +1,277 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ data.profile.name }} - Portfolio</title>
+    <title>{{ data.profile.name }} | My portfolio</title>
 
-    <meta name="description" content="Personal portfolio of {{ data.profile.name }}. Explore my projects, achievements, and experiences.">
+    <meta name="description"
+          content="Personal portfolio of {{ data.profile.name }}">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --background: #ffffff;
+            --foreground: #171717;
+            --secondary: #737373;
+            --accent: #4f46e5;
+            --border: #eeeeee;
+            --soft-bg: #fafafa;
+            --container: 1050px;
+        }
 
-    <!-- Optional Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#4f46e5',
-                        secondary: '#6366f1'
-                    }
-                }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                "Segoe UI", sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(100% - 40px, var(--container));
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* MAIN */
+
+        main {
+            min-height: 70vh;
+        }
+
+        /* GENERAL SECTION */
+
+        .section {
+            padding: 85px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: clamp(27px, 4vw, 38px);
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            max-width: 600px;
+            color: var(--secondary);
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                height: 65px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
-    </script>
+    </style>
+
 </head>
 
-<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+<body>
 
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVIGATION -->
 
-    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <header class="header">
 
-        <nav class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <nav class="container navbar">
 
-            <div class="flex items-center justify-between h-16 sm:h-20">
+            <a href="/" class="brand">
+                {{ data.profile.name }}<span>.</span>
+            </a>
 
-                <!-- Logo / Name -->
-                <a href="/"
-                   class="text-xl sm:text-2xl font-extrabold text-indigo-600 tracking-tight hover:text-indigo-700 transition">
-
-                    {{ data.profile.name }}
-
-                </a>
-
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-8 text-sm font-semibold">
-
-                    <a href="/"
-                       class="{% if active == 'about' %}text-indigo-600{% else %}text-gray-600 hover:text-indigo-600{% endif %} transition">
-                        About Me
-                    </a>
-
-                    <a href="/projects"
-                       class="{% if active == 'projects' %}text-indigo-600{% else %}text-gray-600 hover:text-indigo-600{% endif %} transition">
-                        Projects
-                    </a>
-
-                    <a href="/achievements"
-                       class="{% if active == 'achievements' %}text-indigo-600{% else %}text-gray-600 hover:text-indigo-600{% endif %} transition">
-                        Achievements
-                    </a>
-
-                    <a href="/gallery"
-                       class="{% if active == 'gallery' %}text-indigo-600{% else %}text-gray-600 hover:text-indigo-600{% endif %} transition">
-                        Gallery
-                    </a>
-
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <button
-                    id="menu-btn"
-                    type="button"
-                    class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    aria-label="Toggle navigation menu"
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Toggle navigation"
                     aria-expanded="false"
-                    aria-controls="mobile-menu">
+                    aria-controls="nav-links">
+                ☰
+            </button>
 
-                    <!-- Hamburger Icon -->
-                    <svg id="menu-icon"
-                         class="w-6 h-6"
-                         fill="none"
-                         stroke="currentColor"
-                         viewBox="0 0 24 24">
+            <ul class="nav-links" id="nav-links">
 
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M4 6h16M4 12h16M4 18h16">
-                        </path>
-
-                    </svg>
-
-                </button>
-
-            </div>
-
-            <!-- Mobile Navigation -->
-            <div id="mobile-menu"
-                 class="hidden md:hidden pb-5 border-t border-gray-100">
-
-                <div class="flex flex-col space-y-1 pt-4 text-sm font-semibold">
-
+                <li>
                     <a href="/"
-                       class="px-4 py-3 rounded-lg {% if active == 'about' %}bg-indigo-50 text-indigo-600{% else %}text-gray-600 hover:bg-gray-50 hover:text-indigo-600{% endif %}">
-                        About Me
+                       class="{% if active == 'about' %}active{% endif %}">
+                        About
                     </a>
+                </li>
 
+                <li>
                     <a href="/projects"
-                       class="px-4 py-3 rounded-lg {% if active == 'projects' %}bg-indigo-50 text-indigo-600{% else %}text-gray-600 hover:bg-gray-50 hover:text-indigo-600{% endif %}">
+                       class="{% if active == 'projects' %}active{% endif %}">
                         Projects
                     </a>
+                </li>
 
+                <li>
                     <a href="/achievements"
-                       class="px-4 py-3 rounded-lg {% if active == 'achievements' %}bg-indigo-50 text-indigo-600{% else %}text-gray-600 hover:bg-gray-50 hover:text-indigo-600{% endif %}">
+                       class="{% if active == 'achievements' %}active{% endif %}">
                         Achievements
                     </a>
+                </li>
 
-                    <a href="/gallery"
-                       class="px-4 py-3 rounded-lg {% if active == 'gallery' %}bg-indigo-50 text-indigo-600{% else %}text-gray-600 hover:bg-gray-50 hover:text-indigo-600{% endif %}">
-                        Gallery
-                    </a>
-
-                </div>
-
-            </div>
+            </ul>
 
         </nav>
 
     </header>
 
 
-    <!-- ================= MAIN CONTENT ================= -->
+    <!-- PAGE CONTENT -->
 
-    <main class="flex-grow w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <main>
 
         {% block content %}
         {% endblock %}
@@ -142,111 +279,34 @@
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
-    <footer class="bg-gray-900 text-gray-300 mt-auto">
+    <footer class="footer">
 
-        <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-10">
+        <div class="container footer-content">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            <p>
+                © {{ now.year }}
+                {{ data.profile.name }}. All rights reserved.
+            </p>
 
-                <!-- About -->
-                <div>
+            <div class="footer-links">
 
-                    <h2 class="text-xl font-bold text-white mb-3">
-                        {{ data.profile.name }}
-                    </h2>
+                <a href="{{ data.profile.github | default('#') }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
 
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Welcome to my personal portfolio.
-                        Explore my projects, achievements,
-                        and experiences.
-                    </p>
+                <a href="{{ data.profile.linkedin | default('#') }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
 
-                </div>
-
-
-                <!-- Quick Links -->
-                <div>
-
-                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">
-                        Quick Links
-                    </h3>
-
-                    <ul class="space-y-3 text-sm">
-
-                        <li>
-                            <a href="/" class="hover:text-indigo-400 transition">
-                                About Me
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="/projects" class="hover:text-indigo-400 transition">
-                                Projects
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="/achievements" class="hover:text-indigo-400 transition">
-                                Achievements
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="/gallery" class="hover:text-indigo-400 transition">
-                                Gallery
-                            </a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- Social Media -->
-                <div>
-
-                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">
-                        Connect With Me
-                    </h3>
-
-                    <div class="flex flex-wrap gap-4 text-sm">
-
-                        <a href="{{ data.profile.github | default('#') }}"
-                           target="_blank"
-                           class="hover:text-indigo-400 transition">
-                            GitHub
-                        </a>
-
-                        <a href="{{ data.profile.linkedin | default('#') }}"
-                           target="_blank"
-                           class="hover:text-indigo-400 transition">
-                            LinkedIn
-                        </a>
-
-                        <a href="mailto:{{ data.profile.email | default('') }}"
-                           class="hover:text-indigo-400 transition">
-                            Email
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Copyright -->
-            <div class="border-t border-gray-800 mt-10 pt-6">
-
-                <p class="text-center text-xs sm:text-sm text-gray-500">
-
-                    &copy; {{ now.year }} |
-                    {{ data.profile.name }}. |
-                    All rights reserved.
-
-                </p>
+                <a href="mailto:{{ data.profile.email | default('') }}">
+                    Email
+                </a>
 
             </div>
 
@@ -255,36 +315,25 @@
     </footer>
 
 
-    <!-- ================= MOBILE MENU SCRIPT ================= -->
+    <!-- MOBILE MENU -->
 
     <script>
+        const toggle = document.getElementById("menu-toggle");
+        const nav = document.getElementById("nav-links");
 
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        menuBtn.addEventListener('click', function () {
-
-            const isHidden = mobileMenu.classList.toggle('hidden');
-
-            menuBtn.setAttribute('aria-expanded', !isHidden);
-
+        toggle.addEventListener("click", () => {
+            const opened = nav.classList.toggle("show");
+            toggle.setAttribute("aria-expanded", opened);
+            toggle.textContent = opened ? "✕" : "☰";
         });
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function (event) {
-
-            if (
-                !menuBtn.contains(event.target) &&
-                !mobileMenu.contains(event.target)
-            ) {
-
-                mobileMenu.classList.add('hidden');
-                menuBtn.setAttribute('aria-expanded', 'false');
-
-            }
-
+        nav.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                nav.classList.remove("show");
+                toggle.setAttribute("aria-expanded", "false");
+                toggle.textContent = "☰";
+            });
         });
-
     </script>
 
 </body>

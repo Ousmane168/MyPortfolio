@@ -1,19 +1,405 @@
+
 {% extends "base.html" %}
+
+{% set active = "about" %}
+
 {% block content %}
-<div class="bg-white p-8 rounded-xl shadow-sm flex flex-col md:flex-row items-center gap-8">
-    <img src="{{ data.profile.photo }}" alt="Profile Photo" onerror="this.src='https://placeholder.com'" class="w-40 h-40 rounded-full object-cover border-4 border-indigo-100">
-    <div>
-        <h1 class="text-3xl font-bold">{{ data.profile.name }}</h1>
-        <p class="text-indigo-600 font-medium mb-4">{{ data.profile.role }}</p>
-        <p class="text-gray-600 leading-relaxed mb-6">{{ data.profile.bio }}</p>
-        <a href="{{ data.profile.cv_url }}" target="_blank" class="inline-block bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-indigo-700 transition">Download CV (PDF)</a>
-    </div>
-    Hello i am Ousmane
+
+<style>
+    /* HERO */
+
+    .hero {
+        padding: 95px 0 100px;
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr;
+        align-items: center;
+        gap: 65px;
+    }
+
+    .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #525252;
+        margin-bottom: 25px;
+    }
+
+    .availability-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 6vw, 65px);
+        letter-spacing: -3px;
+        line-height: 1.12;
+        margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+        color: #4f46e5;
+    }
+
+    .hero-description {
+        color: #737373;
+        max-width: 550px;
+        font-size: 16px;
+        line-height: 1.9;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 12px 21px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .button-primary {
+        background: #4f46e5;
+        color: white;
+    }
+
+    .button-primary:hover {
+        background: #3730a3;
+        transform: translateY(-2px);
+    }
+
+    .button-secondary {
+        border: 1px solid #e5e5e5;
+        color: #404040;
+    }
+
+    .button-secondary:hover {
+        background: #fafafa;
+    }
+
+    .profile-image {
+        width: 100%;
+        max-width: 290px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-left: auto;
+        background: #f5f5f5;
+    }
+
+    /* SKILLS */
+
+    .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .skill {
+        background: #f5f5f5;
+        padding: 7px 13px;
+        border-radius: 5px;
+        font-size: 12px;
+        color: #525252;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-top: 35px;
+    }
+
+    .project-card {
+        border: 1px solid #eeeeee;
+        border-radius: 9px;
+        overflow: hidden;
+        transition: .25s;
+        background: white;
+    }
+
+    .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0,0,0,.05);
+    }
+
+    .project-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background: #f5f5f5;
+    }
+
+    .project-content {
+        padding: 23px;
+    }
+
+    .project-content h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .project-content p {
+        font-size: 13px;
+        color: #737373;
+        margin-bottom: 15px;
+    }
+
+    .project-link {
+        color: #4f46e5;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 700px) {
+
+        .hero {
+            padding: 60px 0;
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        .hero-image-container {
+            grid-row: 1;
+        }
+
+        .profile-image {
+            margin: 0;
+            max-width: 190px;
+        }
+
+        .hero h1 {
+            letter-spacing: -2px;
+        }
+
+        .project-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+</style>
+
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div>
+
+            <div class="availability">
+                <span class="availability-dot"></span>
+                Open to opportunities
+            </div>
+
+            <p style="color:#737373; font-size:14px; margin-bottom:12px;">
+                Hello, I'm
+            </p>
+
+            <h1>
+                {{ data.profile.name }}<span>.</span>
+            </h1>
+
+            <p class="hero-description">
+
+                {{ data.profile.bio | default(
+                    "I'm a passionate developer interested in building useful digital experiences, solving problems, and continuously learning new technologies."
+                ) }}
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/projects" class="button button-primary">
+                    Explore My Work →
+                </a>
+
+                <a href="mailto:{{ data.profile.email | default('') }}"
+                   class="button button-secondary">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="hero-image-container">
+
+            <img
+                src="{{ data.profile.image | default('/static/images/profile.jpg') }}"
+                alt="Portrait of {{ data.profile.name }}"
+                class="profile-image"
+                loading="eager">
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="section">
+
+        <p class="section-label">01 / About Me</p>
+
+        <h2 class="section-title">
+            A little about myself.
+        </h2>
+
+        <p class="section-description">
+
+            {{ data.profile.about | default(
+                "I enjoy exploring technology, developing meaningful projects, and learning through practical experiences. I believe in continuous improvement and building solutions that make a difference."
+            ) }}
+
+        </p>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section class="section">
+
+        <p class="section-label">02 / Technologies</p>
+
+        <h2 class="section-title">
+            Tools I work with.
+        </h2>
+
+        <p class="section-description">
+            Technologies and tools I use to develop and deliver projects.
+        </p>
+
+        <div class="skills">
+
+            {% for skill in data.skills | default([]) %}
+
+                <span class="skill">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section class="section">
+
+        <p class="section-label">03 / Selected Work</p>
+
+        <h2 class="section-title">
+            Things I've built.
+        </h2>
+
+        <p class="section-description">
+            A selection of projects that reflect my interests,
+            technical abilities, and experience.
+        </p>
+
+        <div class="project-grid">
+
+            {% for project in data.projects[:4] %}
+
+                <article class="project-card">
+
+                    {% if project.image %}
+
+                        <img
+                            src="{{ project.image }}"
+                            alt="{{ project.title }}"
+                            class="project-image"
+                            loading="lazy">
+
+                    {% endif %}
+
+                    <div class="project-content">
+
+                        <h3>{{ project.title }}</h3>
+
+                        <p>{{ project.description }}</p>
+
+                        {% if project.link %}
+
+                            <a href="{{ project.link }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="project-link">
+
+                                View Project →
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div style="margin-top:30px;">
+
+            <a href="/projects" class="project-link">
+                View all projects →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="section">
+
+        <p class="section-label">04 / Get In Touch</p>
+
+        <h2 class="section-title">
+            Let's work together.
+        </h2>
+
+        <p class="section-description">
+
+            Have an interesting opportunity, project, or idea?
+            Feel free to reach out. I'd love to connect.
+
+        </p>
+
+        <div style="margin-top:25px;">
+
+            <a href="mailto:{{ data.profile.email | default('') }}"
+               class="button button-primary">
+
+                Say Hello →
+
+            </a>
+
+        </div>
+
+    </section>
+
 </div>
-<div class="mt-8 bg-white p-8 rounded-xl shadow-sm">
-    <h2 class="text-xl font-bold mb-4">Key Highlights</h2>
-    <ul class="list-disc list-inside space-y-2 text-gray-700">
-        {% for item in data.profile.highlights %}<li>{{ item }}</li>{% endfor %}
-    </ul>
-</div>
+
 {% endblock %}
