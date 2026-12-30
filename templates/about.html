@@ -318,7 +318,7 @@
 
         <div class="project-grid">
 
-            {% for project in data.projects[:4] %}
+            {% for project in (data.projects.completed + data.projects.in_progress)[:4] %}
 
                 <article class="project-card">
 

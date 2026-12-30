@@ -17,7 +17,15 @@ DATA_FILE = BASE_DIR / "data.json"
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+def inject_globals(_: Request) -> dict[str, datetime]:
+    return {
+        "now": datetime.now()
+    }
+
+templates = Jinja2Templates(
+    directory=str(TEMPLATES_DIR),
+    context_processors=[inject_globals],
+)
 
 def load_data():
     if DATA_FILE.exists():
@@ -56,11 +64,6 @@ async def achievements(request: Request):
 # async def gallery(request: Request):
 #     return templates.TemplateResponse(request, "gallery.html", {"data": load_data(), "active": "gallery"})
 
-@app.context_processor
-def inject_globals():
-    return {
-        "now": datetime.now()
-    }
 
 {
   "builds": [
