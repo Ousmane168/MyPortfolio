@@ -198,7 +198,7 @@
 
         <div>
 
-            <div class="availability">
+            <div class="availability bg-red text-white">
                 <span class="availability-dot"></span>
                 Open to new opportunities
             </div>
@@ -207,7 +207,7 @@
                 Hello, I'm  </p>
 
             <h1>
-                {{ data.profile.name }}<span>.</span>
+                {{ data.profile.name }}<span></span>
             </h1>
 
             <p class="hero-description">
@@ -215,7 +215,6 @@
                 {{ data.profile.bio | default(
                     "I'm a passionate developer interested in building useful digital experiences, solving problems, and continuously learning new technologies."
                 ) }}
-
             </p>
 
             <div class="hero-buttons">
