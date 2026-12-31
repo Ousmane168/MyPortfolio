@@ -2,7 +2,7 @@
   "profile": {
     "name": "Ousmane Diallo",
     "role": "Software & Machine Learning Engineer",
-    "photo": "/static/images/profile.jpg",
+    "photo": "/static/images/profile.png",
     "cv_url": "/static/cv.pdf",
     "bio": "Welcome to my portfolio! I build web applications and AI systems.",
     "highlights": [
